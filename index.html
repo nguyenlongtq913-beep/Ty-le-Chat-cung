@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tỷ lệ pha keo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pha keo">
+<meta name="theme-color" content="#1f6fe0">
+<meta name="claude:search" content="Máy tính kiểm soát tỷ lệ pha keo EPI với chất cứng. Nhập khối lượng bì ca keo, bì ca chất cứng, bì cộng keo và bì cộng chất cứng; trang tính tỷ lệ chất cứng theo % khối lượng keo và so với giới hạn 10–15%. Có danh sách các lần cân, bàn phím số dưới đáy, giao diện xanh sáng cho điện thoại.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4fb;--card:#fff;--ink:#16202e;--mut:#5f6f84;--wood:#1f6fe0;--wood2:#3b8cff;--deep:#1450b8;--ok:#1f7a45;--okbg:#e5f4ea;--bad:#c4372f;--badbg:#fdeceb;--warn:#b26a00;--line:#dfe7f1;--field:#f5f8fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(135deg,#1a5fd0,#2f8bff 60%,#36b3ff);color:#fff;padding:12px 14px 30px}
+header .in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
+.sub{font-size:12px;opacity:.8;margin:3px 0 0}
+.chip{flex:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+main{max-width:520px;margin:-22px auto 0;padding:0 10px 130px}
+.card{background:var(--card);border-radius:14px;padding:10px 12px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(25,60,120,.06),0 6px 18px rgba(25,60,120,.06)}
+.ttl{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--wood);margin-bottom:7px}
+.ttl::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--wood2)}
+.cnt{margin-left:auto;background:var(--field);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:0 8px;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.grid>div{grid-column:span 2}.grid>.h{grid-column:span 3}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input{width:100%;font:600 16px/1 inherit;padding:3px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);height:30px;transition:border-color .15s,box-shadow .15s}
+input::placeholder{font-size:12.5px;font-weight:400;font-style:italic;color:#94a3b8}
+input.miss{background:#fff8ec;border-color:#f2b25c}
+input.on{border-color:var(--wood2);box-shadow:0 0 0 3px rgba(59,140,255,.25);background:#fff}
+input:focus{outline:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.big{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.5px}
+.big.ok{color:var(--ok)}.big.bad{color:var(--bad)}
+.unit{font-size:13px;color:var(--mut);font-weight:600}
+.verdict{padding:4px 12px;border-radius:99px;font-weight:700;font-size:13.5px;background:var(--field);color:var(--mut);text-align:center;border:1px solid var(--line)}
+.verdict:empty{display:none}
+.verdict.ok{background:var(--okbg);color:var(--ok);border-color:#c5e6d1}.verdict.bad{background:var(--badbg);color:var(--bad);border-color:#f5c9c6}.verdict.warn{background:#fff1dc;color:var(--warn);border-color:#f6d9a8}
+.bar{position:relative;height:8px;border-radius:4px;margin:12px 0 3px;background:linear-gradient(90deg,#f6cfcc 0 33.33%,#b9e6c9 33.33% 66.67%,#f6cfcc 66.67%)}
+.pin{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--wood);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translate(-50%,-50%);display:none;transition:left .25s}
+.ticks{position:relative;height:16px;font-size:11.5px;color:var(--mut)}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.ticks span:nth-child(2),.ticks span:nth-child(3){color:var(--ok);font-weight:700}
+.need{font-size:12.5px;margin:4px 0 0;color:var(--mut);background:var(--field);border-radius:8px;padding:5px 8px}
+.need{min-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.need b{color:var(--ink)}
+.btns{display:flex;gap:8px;margin-top:9px}
+.btns button{flex:1;height:30px;padding:0;border:0;border-radius:9px;font:600 14px inherit;background:var(--wood);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.btns.act{margin:0 0 10px}.btns.act button{height:34px}
+.btns button:active{transform:translateY(1px)}
+.btns button.ghost{background:var(--field);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+#log li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.9fr) 28px;align-items:center;gap:6px;padding:4px 8px;line-height:1.3;border-radius:8px}
+#log li>:nth-child(1){text-align:left}#log li>:nth-child(2){text-align:center}#log li>:nth-child(3){text-align:right}
+#log li.hd{background:var(--field);font-size:12px;font-weight:600;color:var(--mut);padding:5px 8px;margin-bottom:2px}
+#log li[data-i]{cursor:pointer}#log li[data-i]:nth-child(odd){background:#f8fbff}#log li[data-i]:active{background:#e6effc}
+#log li.empty{display:block;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+#log b{font-size:15px}
+li .t{color:var(--mut);font-size:13.5px}
+.del{width:28px;height:24px;line-height:1;border:0;border-radius:7px;background:var(--badbg);color:var(--bad);font-size:12px;font-weight:700;padding:0}
+.dt{position:fixed;inset:0;z-index:10;background:rgba(15,25,45,.5);display:flex;align-items:center;justify-content:center;padding:16px}.dt[hidden]{display:none}
+.dtBox{background:var(--card);border-radius:16px;padding:14px;width:100%;max-width:340px;box-shadow:0 14px 50px rgba(0,0,0,.3)}
+.dtBox table{width:100%;border-collapse:collapse;margin:4px 0;font-size:14.5px}.dtBox th{text-align:left;font-weight:400;color:var(--mut);padding:7px 0;border-bottom:1px solid var(--line)}.dtBox td{text-align:right;font-weight:600;padding:7px 0;border-bottom:1px solid var(--line)}.dtBox tr:last-child th,.dtBox tr:last-child td{border-bottom:0}.dtBox .verdict{display:inline-block}
+.pad{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#e6edf6;border-radius:16px 16px 0 0;padding:6px 8px max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(25,60,120,.16)}
+.padIn{max-width:520px;margin:0 auto}
+.padTop{display:flex;align-items:center;gap:10px;margin:0 2px 5px;height:22px}
+.padTop .cur{font-size:12.5px;font-weight:600;color:var(--wood)}
+.padTop .disp{flex:1;text-align:right;font:700 19px inherit}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.keys button{height:42px;padding:0;border:0;border-radius:10px;background:#fff;color:var(--ink);font:600 19px inherit;box-shadow:0 1px 0 #c3cfdd}
+.keys button:active{background:#e6effc;transform:translateY(1px)}
+.keys .sm{font-size:13px}
+.keys .nx{grid-column:span 2;white-space:nowrap;background:var(--wood);color:#fff;box-shadow:0 1px 0 var(--deep)}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg button{flex:1;height:30px;padding:0 4px;border:1.5px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:600 13px inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button[aria-pressed=true]{background:#e6f0ff;border-color:var(--wood2);color:var(--deep)}
+.need{white-space:normal;line-height:1.45;min-height:44px}
+.dtBox table,.dtBox tbody{display:block}.dtBox tr{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.dtBox tr:last-child{border-bottom:0}.dtBox th,.dtBox td{display:block;border:0!important;white-space:nowrap}.dtBox td{overflow:hidden;text-overflow:ellipsis}
+.grid2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.grid2 label{font-size:11.5px;text-align:center}.grid2 input{text-align:center;padding:3px 4px}.grid2 input::placeholder{font-size:11.5px}
+</style>
+</head>
+<body>
+<header><div class="in"><div><h1>Tỷ lệ pha keo</h1><p class="sub">QT-03/HD-01-1.1</p></div><span class="chip">Chất cứng 10–15%</span></div></header>
+<main>
+<section class="card res">
+<div class="ttl">Kết quả</div>
+<div class="top"><div><span class="big" id="out">–</span></div><div class="verdict" id="vd"></div></div>
+<div class="bar"><div class="pin" id="pin"></div></div>
+<div class="ticks"><span style="left:0">5%</span><span style="left:33.33%">10%</span><span style="left:66.67%">15%</span><span style="left:100%">20%</span></div>
+<p class="need" id="need"></p>
+</section>
+
+<section class="card">
+<div class="ttl">Thông số cân<span class="cnt">E = (D − B) / (C − A)</span></div>
+<div class="seg" id="hk"><button type="button" aria-pressed="true">EPI 1985 + CC 1993</button><button type="button" aria-pressed="false">EPI 1922 + CC 1999</button></div>
+<div class="grid2">
+<div><label for="A">A · Bì keo</label><input id="A" inputmode="none" readonly placeholder="g"></div>
+<div><label for="B">B · Bì CC</label><input id="B" inputmode="none" readonly placeholder="g"></div>
+<div><label for="C">C · Bì+keo</label><input id="C" inputmode="none" readonly placeholder="g"></div>
+<div><label for="D">D · Bì+CC</label><input id="D" inputmode="none" readonly placeholder="g"></div>
+</div>
+</section>
+<div class="btns act"><button type="button" id="save">Lưu lần cân</button><button type="button" class="ghost" id="clr">Nhập lại</button></div>
+
+<section class="card">
+<div class="ttl">Các lần cân đã lưu<span class="cnt" id="cnt">0</span></div>
+<ul id="log"></ul>
+<div class="btns"><button type="button" class="ghost" id="wipe">Xóa danh sách</button></div>
+</section>
+</main>
+<div class="dt" id="dt" hidden><div class="dtBox" role="dialog" aria-label="Chi tiết lần cân">
+<div class="ttl">Chi tiết lần cân</div>
+<table><tbody id="dtBody"></tbody></table>
+<div class="btns"><button type="button" id="dtClose">Đóng</button></div>
+</div></div>
+<div class="pad" id="pad"><div class="padIn">
+<div class="padTop"><span class="cur" id="curLbl"></span><span class="disp" id="disp"></span></div>
+<div class="keys" id="keys"></div>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const num=i=>{const v=parseFloat(($(i).value||'').replace(',','.'));return isFinite(v)?v:NaN};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=(v,d=0)=>v.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const g=x=>esc(x).replace('.',',')+' g';
+const p2=x=>String(x).padStart(2,'0');
+const hm=d=>`${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const LO=10,HI=15;
+let last=null,log=[],hk=0;
+const HK=['EPI 1985 + chất cứng 1993','EPI 1922 + chất cứng 1999'];
+try{log=JSON.parse(localStorage.getItem('tylekeo_log')||'[]')}catch(e){}
+try{hk=+(localStorage.getItem('tylekeo_hk')||0)}catch(e){}
+const store=()=>{try{localStorage.setItem('tylekeo_log',JSON.stringify(log))}catch(e){}};
+const verdict=r=>r<LO?['Thiếu chất cứng','bad']:r>HI?['Thừa chất cứng','bad']:['ĐẠT','ok'];
+
+function setHk(i){hk=i;$('hk').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));try{localStorage.setItem('tylekeo_hk',i)}catch(e){}}
+$('hk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHk([...$('hk').children].indexOf(b))});
+
+function calc(){
+  const A=num('A'),B=num('B'),C=num('C'),D=num('D');
+  ['A','B','C','D'].forEach(i=>$(i).classList.toggle('miss',!(num(i)>=0)||$(i).value===''));
+  const k=C-A,c=D-B;
+  const vd=$('vd'),pin=$('pin');last=null;
+  const l1=k>0?`Keo C − A = ${fmt(k,1)} g → chất cứng cần <b>${fmt(k*LO/100,1)}–${fmt(k*HI/100,1)} g</b>`:'Keo C − A = – g → chất cứng cần <b>– g</b>';
+  let l2=c>0?`Chất cứng D − B = <b>${fmt(c,1)} g</b>`:'Chất cứng D − B = <b>– g</b>';
+  const reset=m=>{$('out').textContent='–';$('out').className='big';vd.className=m?'verdict warn':'verdict';vd.textContent=m||'';pin.style.display='none';$('need').innerHTML=l1+'<br>'+l2};
+  if(isNaN(A)||isNaN(B)||isNaN(C)||isNaN(D))return reset();
+  if(!(k>0))return reset('C phải > A');
+  if(!(c>0))return reset('D phải > B');
+  const r=c/k*100;last={r,k,c};
+  const v=verdict(r);
+  if(r<LO)l2='Xoay núm <b>ngược chiều kim đồng hồ</b> → tăng';
+  else if(r>HI)l2='Xoay núm <b>theo chiều kim đồng hồ</b> → giảm';
+  $('need').innerHTML=l1+'<br>'+l2;
+  $('out').textContent=fmt(r,1)+'%';$('out').className='big '+v[1];
+  vd.className='verdict '+v[1];vd.textContent=v[0];
+  pin.style.left=Math.max(0,Math.min(100,(r-5)/15*100))+'%';pin.style.display='block';
+}
+function draw(){
+  $('cnt').textContent=log.length;
+  $('log').innerHTML=log.length?'<li class="hd"><span>Ngày giờ</span><span>Keo : CC (g)</span><span>Tỷ lệ</span><span></span></li>'+log.map((r,i)=>`<li data-i="${i}"><span class="t">${r.t}</span><span>${esc(r.k).replace('.',',')} : ${esc(r.c).replace('.',',')}</span><b style="color:${r.ok?'var(--ok)':'var(--bad)'}">${esc(r.rs)}%</b><button type="button" class="del" data-i="${i}" aria-label="Xóa lần cân này">✕</button></li>`).join(''):'<li class="empty">Chưa có lần cân nào.</li>';
+}
+$('save').addEventListener('click',()=>{
+  if(!last){$('vd').className='verdict warn';$('vd').textContent='Chưa có kết quả';return}
+  const d=new Date();
+  log.unshift({t:`${p2(d.getDate())}/${p2(d.getMonth()+1)} ${hm(d)}`,y:d.getFullYear(),hk:HK[hk],A:$('A').value,B:$('B').value,C:$('C').value,D:$('D').value,k:fmt(last.k,1),c:fmt(last.c,1),r:last.r,rs:fmt(last.r,1),until:hm(new Date(d.getTime()+3600e3)),ok:last.r>=LO&&last.r<=HI});
+  log=log.slice(0,100);store();draw();
+  F.forEach(i=>$(i).value='');calc();sel=0;mark();
+});
+$('clr').addEventListener('click',()=>{F.forEach(i=>$(i).value='');calc();sel=0;mark()});
+$('log').addEventListener('click',e=>{const b=e.target.closest('.del');if(b){log.splice(+b.dataset.i,1);store();draw();return}
+  const li=e.target.closest('li[data-i]');if(!li)return;const r=log[+li.dataset.i];if(!r)return;
+  const v=verdict(r.r);const [dm,t]=r.t.split(' ');
+  const rows=[['Ngày giờ pha',`${dm}/${r.y} ${t}`],['Hệ keo',esc(r.hk)],...(r.A!=null?[['A · Bì ca keo',g(r.A)],['B · Bì ca chất cứng',g(r.B)],['C · Bì + keo',g(r.C)],['D · Bì + chất cứng',g(r.D)]]:[]),['Keo (C − A)',g(r.k)],['Chất cứng (D − B)',g(r.c)],['Tỷ lệ E',esc(r.rs)+'%'],['Dùng hết trước',esc(r.until)]];
+  $('dtBody').innerHTML=rows.map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join('')+`<tr><th>Kết luận</th><td><span class="verdict ${v[1]}">${v[0]==='ĐẠT'?'Đạt':v[0]}</span></td></tr>`;
+  $('dt').hidden=false});
+$('dt').addEventListener('click',e=>{if(e.target.id==='dt'||e.target.closest('#dtClose'))$('dt').hidden=true});
+$('wipe').addEventListener('click',()=>{log=[];store();draw()});
+
+const F=['A','B','C','D'];let sel=0;
+const LB=['A · Bì ca keo (g)','B · Bì ca chất cứng (g)','C · Bì + keo (g)','D · Bì + chất cứng (g)'];const lbl=i=>LB[i];
+function mark(){F.forEach((id,i)=>$(id).classList.toggle('on',i===sel));$('curLbl').textContent=lbl(sel);$('disp').textContent=$(F[sel]).value}
+F.forEach((id,i)=>$(id).addEventListener('click',()=>{sel=i;mark()}));
+const K=['1','2','3','4','5','6','7','⌫','8','9','0','.','◀','Xóa ô','Tiếp ▶'];
+$('keys').innerHTML=K.map(k=>`<button type="button" data-k="${k}" class="${k==='Tiếp ▶'?'nx sm':k.length>1&&k!=='⌫'?'sm':''}">${k}</button>`).join('');
+function put(v){$(F[sel]).value=v;calc();mark()}
+function key(k){
+  const v=$(F[sel]).value;
+  if(/^[0-9]$/.test(k)){if(v.length<8)put(v+k);return}
+  if(k==='.'){if(!v.includes('.'))put((v||'0')+'.');return}
+  if(k==='⌫'){put(v.slice(0,-1));return}
+  if(k==='Xóa ô'){put('');return}
+  if(k==='◀'){sel=Math.max(0,sel-1);mark();return}
+  if(k==='Tiếp ▶'){sel=(sel+1)%F.length;mark()}
+}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
+document.addEventListener('keydown',e=>{
+  if(!$('dt').hidden){if(e.key==='Escape'||e.key==='Enter'){$('dt').hidden=true;e.preventDefault()}return}
+  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='.'||e.key===',')key('.');
+  else if(e.key==='Backspace')key('⌫');else if(e.key==='Delete')key('Xóa ô');
+  else if(e.key==='Enter'||e.key==='Tab'&&!e.shiftKey)key('Tiếp ▶');else if(e.key==='Tab'&&e.shiftKey)key('◀');else return;
+  e.preventDefault()});
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));
+setHk(hk===1?1:0);draw();calc();mark();
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

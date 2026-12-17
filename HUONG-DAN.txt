@@ -1,0 +1,43 @@
+TỶ LỆ PHA KEO - BẢN WEB ĐỘC LẬP
+===============================
+
+Gói này gồm 6 file, giữ nguyên tất cả trong cùng một thư mục:
+  index.html            Ứng dụng
+  sw.js                 Cho phép mở app khi mất mạng
+  manifest.webmanifest  Tên và biểu tượng khi thêm vào màn hình chính
+  icon-180.png, icon-512.png   Biểu tượng app
+  HUONG-DAN.txt         File này
+
+
+1. ĐƯA LÊN GITHUB PAGES (làm 1 lần)
+-----------------------------------
+  - Giải nén file zip trước (GitHub không tự giải nén).
+  - Vào github.com, đăng nhập, bấm "New" để tạo repository mới
+    (ví dụ: Ty-le-keo), chọn Public, bấm "Create repository".
+  - Bấm "uploading an existing file" (hoặc "Add file" > "Upload files"),
+    chọn cả 6 file, bấm "Commit changes".
+  - Vào Settings > Pages, mục Branch chọn "main", thư mục "/ (root)", bấm Save.
+  - Sau 1-2 phút có địa chỉ:
+    https://nguyenlongtq913-beep.github.io/Ty-le-keo/
+    (thay Ty-le-keo bằng tên repository bạn đặt)
+
+
+2. CÀI LÊN ĐIỆN THOẠI
+---------------------
+  - iPhone: mở địa chỉ trên bằng Safari > nút Chia sẻ > "Thêm vào MH chính".
+  - Android: mở bằng Chrome > menu ⋮ > "Thêm vào màn hình chính".
+  - Mở app 1 lần khi có mạng, sau đó dùng được cả khi mất mạng ở xưởng.
+
+
+3. DỮ LIỆU LƯU Ở ĐÂU
+--------------------
+  - Các lần cân lưu ngay trên điện thoại đang dùng, không gửi lên đâu cả.
+  - Mỗi máy có danh sách riêng. Xóa dữ liệu trình duyệt hoặc xóa app
+    khỏi màn hình chính sẽ mất danh sách đã lưu.
+
+
+4. CẬP NHẬT PHIÊN BẢN MỚI
+-------------------------
+  - Vào repository > "Add file" > "Upload files", chọn file index.html mới,
+    bấm "Commit changes" (file cũ tự bị ghi đè).
+  - Mở app khi có mạng là app tự cập nhật, các lần cân đã lưu vẫn giữ nguyên.
